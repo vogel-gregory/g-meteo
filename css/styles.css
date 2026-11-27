@@ -1,0 +1,385 @@
+/* ==================================================
+   GÉNÉRAL
+================================================== */
+
+body {
+   color: #1e293b;
+   background-color: #e8edf5;
+}
+
+/* ==================================================
+   HEADER
+================================================== */
+
+header {
+   padding: 0.75rem 1rem;
+   background-color: #1e293b;
+   color: #ffffff;
+   text-align: center;
+   box-shadow: 0 3px 12px rgba(15, 23, 42, 0.12);
+}
+
+header h1 {
+   margin: 0;
+   color: #ffffff;
+   font-size: 1.75rem;
+   font-weight: 700;
+   letter-spacing: -0.04em;
+}
+
+main {
+   margin-block: 2rem 1rem;
+}
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+footer {
+   margin-top: 3rem;
+   padding: 1rem;
+   background-color: #1e293b;
+   color: #cbd5e1;
+   text-align: center;
+   box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.08);
+}
+
+footer p {
+   margin: 0;
+   font-size: 0.875rem;
+   font-weight: 400;
+}
+
+/* ==================================================
+   RECHERCHE MÉTÉO
+================================================== */
+
+.search-btn {
+   height: calc(100% - 2px);
+   background-color: #2563eb;
+   border: 2px solid #2563eb;
+   color: #ffffff;
+   font-weight: 600;
+   transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+}
+
+.search-btn:hover {
+   background-color: #1e40af;
+   border-color: #1e40af;
+   color: #fff;
+}
+
+.search-input:focus-visible,
+.search-btn:focus-visible {
+   outline: 3px solid #2563eb;
+   outline-offset: 3px;
+}
+
+/* ==================================================
+   CARTES MÉTÉO
+================================================== */
+
+.current-weather-card,
+.forecast-card {
+   border-radius: 1.25rem;
+   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.11);
+   transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+}
+
+/* ==================================================
+   CARTE MÉTÉO PRINCIPALE
+================================================== */
+
+.current-weather-card {
+   --weather-text: #ffffff;
+   --weather-muted: rgba(255, 255, 255, 0.85);
+   --weather-panel: rgba(255, 255, 255, 0.15);
+
+   padding: 1.5rem;
+   color: var(--weather-text);
+   background: linear-gradient(135deg, #3b82f6, #1e40af);
+}
+
+.current-weather-card.weather--sunny {
+   background: linear-gradient(135deg, #3b82f6, #1e40af);
+}
+
+.current-weather-card.weather--cloudy {
+   background: linear-gradient(135deg, #a8b7c8, #52647a);
+}
+
+.current-weather-card.weather--rainy {
+   background: linear-gradient(135deg, #71869e, #33465e);
+}
+
+.current-weather-card.weather--stormy {
+   background: linear-gradient(135deg, #625b83, #29243f);
+}
+
+.current-weather-card.weather--snowy {
+   background: linear-gradient(135deg, #7ab8f8, #2563eb);
+}
+
+/* Contenu principal */
+
+h3 {
+   font-size: 1.25rem;
+}
+
+h4 {
+   font-size: 1rem;
+}
+
+.weather-layout {
+   margin-block: 1rem;
+}
+
+.main-weather {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 0.25rem;
+}
+
+.temp-icon {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 1.5rem;
+   font-size: 3.5rem;
+   font-weight: 400;
+   color: var(--weather-text);
+}
+
+.sky {
+   margin: 0;
+   font-size: 1.25rem;
+   font-weight: 600;
+   text-align: center;
+   color: var(--weather-text);
+}
+
+/* Détails météo */
+
+.weather-details {
+   margin-block: 0.5rem;
+}
+
+.weather-detail {
+   height: 100%;
+   padding: 0.75rem;
+   background-color: var(--weather-panel);
+   color: var(--weather-text);
+   border: 1px solid rgba(255, 255, 255, 0.2);
+   border-radius: 0.75rem;
+   text-align: center;
+}
+
+.weather-muted {
+   color: var(--weather-muted);
+   font-size: 0.9rem;
+   font-weight: 500;
+}
+
+/* ==================================================
+   CARTES DES PRÉVISIONS
+================================================== */
+
+.forecast-card {
+   --weather-text: #1e293b;
+
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: space-between;
+   height: 100%;
+   min-height: 140px;
+   padding: 1rem;
+   color: var(--weather-text);
+   background-color: #ffffff;
+   border: 1px solid #e2e8f0;
+}
+
+.forecast-date {
+   text-align: center;
+   color: var(--weather-text);
+}
+
+.forecast-icon {
+   margin-block: 1rem;
+   font-size: 2.5rem;
+   font-weight: 700;
+}
+
+/* ==================================================
+   COULEURS DES ICÔNES
+================================================== */
+
+/* Icônes de la carte principale */
+
+.current-weather-card.weather--sunny .temp-icon i {
+   color: #fef08a;
+}
+
+.current-weather-card.weather--cloudy .temp-icon i {
+   color: #f1f5f9;
+}
+
+.current-weather-card.weather--rainy .temp-icon i {
+   color: #bae6fd;
+}
+
+.current-weather-card.weather--stormy .temp-icon i {
+   color: #ddd6fe;
+}
+
+.current-weather-card.weather--snowy .temp-icon i {
+   color: #eff6ff;
+}
+
+/* Icônes des prévisions */
+
+.forecast-card.weather--sunny .forecast-icon {
+   color: #b45309;
+}
+
+.forecast-card.weather--cloudy .forecast-icon {
+   color: #475569;
+}
+
+.forecast-card.weather--rainy .forecast-icon {
+   color: #0369a1;
+}
+
+.forecast-card.weather--stormy .forecast-icon {
+   color: #6d28d9;
+}
+
+.forecast-card.weather--snowy .forecast-icon {
+   color: #2563eb;
+}
+
+/* ==================================================
+   TEMPÉRATURES ET ICÔNES
+================================================== */
+
+/* Réinitialisation des marges */
+
+.temp-icon,
+.temp-icon dd,
+.weather-detail,
+.weather-detail dd,
+.forecast-temperatures,
+.forecast-temperatures dd {
+   margin: 0;
+   color: inherit;
+}
+
+/* Icônes en gras */
+
+.temp-icon i,
+.forecast-icon,
+.weather-detail i,
+.forecast-temperatures dt i {
+   font-weight: 700;
+}
+
+/* Libellés Max et Min en gras */
+
+.forecast-temperatures dt {
+   font-weight: 700;
+}
+
+/* Valeurs numériques en graisse normale */
+
+.temp-icon dd,
+.forecast-temperatures dd,
+.weather-detail dd {
+   font-weight: 400;
+}
+
+.weather-detail dt,
+.weather-detail p {
+   font-weight: 600;
+   color: var(--weather-text);
+}
+
+.forecast-temperatures {
+   display: flex;
+   justify-content: center;
+   width: 100%;
+   min-width: 0;
+   padding-block: 0.5rem;
+   gap: 1rem;
+   color: var(--weather-text);
+}
+
+.forecast-temperatures > div {
+   flex: 1;
+   min-width: 0;
+   text-align: center;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 400px) {
+   .weather-muted {
+      font-size: 0.75rem;
+   }
+}
+
+@media (min-width: 576px) {
+   .weather-muted {
+      font-size: 1.125rem;
+   }
+
+   h2 {
+      font-size: 2rem;
+   }
+
+   h3 {
+      font-size: 1.5rem;
+   }
+
+   h4 {
+      font-size: 1.125rem;
+   }
+}
+
+@media (min-width: 768px) {
+   .weather-muted {
+      font-size: 1.25rem;
+   }
+
+   h2 {
+      font-size: 2.125rem;
+   }
+
+   h4 {
+      font-size: 1.25rem;
+   }
+}
+
+@media (min-width: 992px) {
+   h2 {
+      font-size: 2.25rem;
+   }
+}
+
+@media (min-width: 1200px) {
+   h2 {
+      font-size: 2.5rem;
+   }
+}
+
+@media (max-width: 767.98px) {
+   .search-btn {
+      height: 58px;
+   }
+}
