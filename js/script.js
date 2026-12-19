@@ -138,100 +138,84 @@ const displayWeather = (weatherData, location, currentTemp) => {
                <p class="sky">${weatherData.description}</p>
             </div>
 
-            <div class="weather-details row row-cols-2 g-3">
-               <div class="col">
-                  <div class="weather-detail">
-                     <p class="weather-muted mb-2">Températures</p>
-                     <dl class="forecast-temperatures py-0">
-                        <div
-                           class="max-temp mb-0 d-flex flex-column align-items-center gap-1"
-                        >
-                           <dt class="weather-muted">
-                              <i class="wi wi-thermometer" aria-hidden="true"></i>
-                              Max
-                           </dt>
-                           <dd>${weatherData.maxTemp}</dd>
-                        </div>
-                        <div
-                           class="min-temp mb-0 d-flex flex-column align-items-center gap-1"
-                        >
-                           <dt class="weather-muted">
-                              <i
-                                 class="wi wi-thermometer-exterior"
-                                 aria-hidden="true"
-                              ></i>
-                              Min
-                           </dt>
-                           <dd>${weatherData.minTemp}</dd>
-                        </div>
-                     </dl>
-                  </div>
-               </div>
-
-               <div class="col">
-                  <dl class="weather-detail">
-                     <dt class="weather-muted mb-2">Vitesse du vent</dt>
-                     <dd class="wind mb-0 d-flex flex-column align-items-center gap-1">
-                        <i class="wi wi-strong-wind" aria-hidden="true"></i>
-                        ${weatherData.wind}
-                     </dd>
+            <div class="weather-details">
+               <div class="weather-detail">
+                  <p class="weather-muted">Températures</p>
+                  <dl class="forecast-temperatures">
+                     <div class="max-temp">
+                        <dt class="weather-muted">
+                           <i class="wi wi-thermometer" aria-hidden="true"></i>
+                           Max
+                        </dt>
+                        <dd>${weatherData.maxTemp}</dd>
+                     </div>
+                     <div class="min-temp">
+                        <dt class="weather-muted">
+                           <i
+                              class="wi wi-thermometer-exterior"
+                              aria-hidden="true"
+                           ></i>
+                           Min
+                        </dt>
+                        <dd>${weatherData.minTemp}</dd>
+                     </div>
                   </dl>
                </div>
 
-               <div class="col">
-                  <dl class="weather-detail">
-                     <dt class="weather-muted mb-2">Lever de soleil</dt>
-                     <dd
-                        class="sunrise mb-0 d-flex flex-column align-items-center gap-1"
-                     >
-                        <i class="wi wi-sunrise" aria-hidden="true"></i>
-                        ${weatherData.sunrise}
-                     </dd>
-                  </dl>
-               </div>
+               <dl class="weather-detail">
+                  <dt class="weather-muted">Vitesse du vent</dt>
+                  <dd class="wind">
+                     <i class="wi wi-strong-wind" aria-hidden="true"></i>
+                     ${weatherData.wind}
+                  </dd>
+               </dl>
 
-               <div class="col">
-                  <dl class="weather-detail">
-                     <dt class="weather-muted mb-2">Coucher de soleil</dt>
-                     <dd class="sunset mb-0 d-flex flex-column align-items-center gap-1">
-                        <i class="wi wi-sunset" aria-hidden="true"></i>
-                        ${weatherData.sunset}
-                     </dd>
-                  </dl>
-               </div>
+               <dl class="weather-detail">
+                  <dt class="weather-muted">Lever de soleil</dt>
+                  <dd class="sunrise">
+                     <i class="wi wi-sunrise" aria-hidden="true"></i>
+                     ${weatherData.sunrise}
+                  </dd>
+               </dl>
+
+               <dl class="weather-detail">
+                  <dt class="weather-muted">Coucher de soleil</dt>
+                  <dd class="sunset">
+                     <i class="wi wi-sunset" aria-hidden="true"></i>
+                     ${weatherData.sunset}
+                  </dd>
+               </dl>
             </div>
          </article>
       `;
    } else {
       weeklyBlock.innerHTML += `
-         <div class="col">
-            <article class="forecast-card ${weatherData.background}">
-               <div class="forecast-date">
-                  <h3>${dayArray[weatherData.dayName]}</h3>
-                  <h4>${weatherData.date}</h4>
+         <article class="forecast-card ${weatherData.background}">
+            <div class="forecast-date">
+               <h3>${dayArray[weatherData.dayName]}</h3>
+               <h4>${weatherData.date}</h4>
+            </div>
+
+            <i class="${weatherData.icon} forecast-icon" aria-hidden="true"></i>
+
+            <dl class="forecast-temperatures">
+               <div class="max-temp">
+                  <dt class="weather-muted">
+                     <i class="wi wi-thermometer" aria-hidden="true"></i>
+                     Max
+                  </dt>
+                  <dd>${weatherData.maxTemp}</dd>
                </div>
 
-               <i class="${weatherData.icon} forecast-icon" aria-hidden="true"></i>
-
-               <dl class="forecast-temperatures">
-                  <div class="max-temp mb-0 d-flex flex-column align-items-center gap-1">
-                     <dt class="weather-muted">
-                        <i class="wi wi-thermometer" aria-hidden="true"></i>
-                        Max
-                     </dt>
-                     <dd>${weatherData.maxTemp}</dd>
-                  </div>
-
-                  <div class="min-temp mb-0 d-flex flex-column align-items-center gap-1">
-                     <dt class="weather-muted">
-                        <i class="wi wi-thermometer-exterior" aria-hidden="true"></i>
-                        Min
-                     </dt>
-                     <dd>${weatherData.minTemp}</dd>
-                  </div>
-               </dl>
-            </article>
-         </div>
+               <div class="min-temp">
+                  <dt class="weather-muted">
+                     <i class="wi wi-thermometer-exterior" aria-hidden="true"></i>
+                     Min
+                  </dt>
+                  <dd>${weatherData.minTemp}</dd>
+               </div>
+            </dl>
+         </article>
       `;
    }
 };
@@ -366,8 +350,8 @@ const apiSearch = () => {
 
                         // Regroupe les données nécessaires à l'affichage de chaque carte
                         const weatherData = {
-                           maxTemp: `${data.daily.temperature_2m_max[i]}${data.daily_units.temperature_2m_max}`,
-                           minTemp: `${data.daily.temperature_2m_min[i]}${data.daily_units.temperature_2m_min}`,
+                           maxTemp: `${data.daily.temperature_2m_max[i]} ${data.daily_units.temperature_2m_max}`,
+                           minTemp: `${data.daily.temperature_2m_min[i]} ${data.daily_units.temperature_2m_min}`,
                            wind: `${data.daily.wind_speed_10m_max[i]} ${data.daily_units.wind_speed_10m_max}`,
                            sunrise: formatHour(data.daily.sunrise[i]),
                            sunset: formatHour(data.daily.sunset[i]),
